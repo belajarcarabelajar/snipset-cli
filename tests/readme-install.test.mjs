@@ -7,9 +7,9 @@ import { join } from "node:path";
 const repo = join(import.meta.dir, "..");
 const read = (path) => readFileSync(join(repo, path), "utf8");
 const readme = read("README.md");
-// The adopted release, from the v0.3.0 tag and its asset names, so the README pins are not
+// The adopted release, from the v0.3.6 tag and its asset names, so the README pins are not
 // checked against packaging/VERSION, the file they must agree with (asserted below).
-const version = "0.3.0";
+const version = "0.3.6";
 const EM_DASH = String.fromCharCode(0x2014);
 
 function section(heading) {
@@ -95,7 +95,7 @@ describe("README install coverage", () => {
     expect(needles.filter((needle) => !limits.includes(needle))).toEqual([]);
   });
 
-  // The members that tar -tzf and unzip -l list in the v0.3.0 assets.
+  // The members that tar -tzf and unzip -l list in the v0.3.6 assets.
   test("the archive lines name every member of the release archives", () => {
     const text = section("Manual downloads").split("\n");
     const linux = text.find((entry) => entry.includes(`snipset-cli-v${version}-x86_64-unknown-linux-gnu.tar.gz`)) ?? "";
@@ -159,10 +159,10 @@ describe("README install coverage", () => {
 });
 
 // The CLI source is private, so the groups are pinned from `enum Command` in
-// Snipset's crates/snipset-cli/src/cli.rs at version 0.3.0, in help order.
+// Snipset's crates/snipset-cli/src/cli.rs at version 0.3.6, in help order.
 const COMMAND_GROUPS = [
   "doctor", "init", "snippet", "group", "clipboard", "audio", "journal", "task", "note",
-  "pomodoro", "stats", "reference", "support", "settings", "import", "export", "backup", "mcp",
+  "pomodoro", "stats", "reference", "support", "settings", "import", "export", "backup", "vault", "mcp",
 ];
 const LABELS = /^(verified|manifest only|untested): \S/;
 const BACKUP_FALLBACK =
@@ -306,8 +306,8 @@ const HISTORY_NOTES = [
   "- v0.2.0 needed `libcrypto-3-x64.dll`",
   "With an older CLI, such as v0.2.0,",
 ];
-// sha256 of LICENSE inside both v0.3.0 archives, equal to Snipset main's LICENSE at bee81a23b.
-const EULA_SHA256 = "b834925d2d7db5880b5e68eb8fa96b2a3a130aba9c9867c18e6db9b19ad63826";
+// sha256 of LICENSE inside both v0.3.6 archives, equal to Snipset main's LICENSE at 83162c10b.
+const EULA_SHA256 = "4256ef295fa22e5f2efbb9e9882cb7aed977fea79cce3d2c4507bce6ec0401ef";
 
 describe("README adopts 0.3.0", () => {
   test("adopt 0.3.0: packaging/VERSION names the release the README pins", () => {
@@ -360,7 +360,7 @@ describe("README adopts 0.3.0", () => {
     expect(section("Known limits")).not.toMatch(/\.dll\b/i);
   });
 
-  test("adopt 0.3.0: the matrix evidence names the v0.3.0 assets that CI installs", () => {
+  test("adopt 0.3.0: the matrix evidence names the v0.3.6 assets that CI installs", () => {
     const rows = tableRows(section("Install matrix")).map(cells);
     const status = (channel) => rows.find((row) => row[0] === channel)?.[1] ?? "";
     expect(status("`install.sh` on Arch Linux x86_64")).toContain(`the real v${version} assets`);

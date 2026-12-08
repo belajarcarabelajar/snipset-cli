@@ -20,11 +20,13 @@ const script = join(root, "scripts", "snipset-live.sh");
 const bin = process.env.SNIPSET_DRIFT_BIN || Bun.which("snipset");
 const skip = process.env.SNIPSET_DRIFT_BIN ? false : snipsetSkip;
 
-// Every leaf of snipset 0.3.0, classified from its --help and a before/after
+// Every leaf of snipset 0.3.6, classified from its --help and a before/after
 // dump of a scratch database. Reads run against the snapshot; everything else
 // goes through the doctor gate. pomodoro reads its data from the running app,
 // not the file, so it stays gated with the controls. backup only reads the
-// database it copies, so it copies the snapshot instead of the live file.
+// database it copies, so it copies the snapshot instead of the live file. vault
+// talks to the running app for the owner's PIN approval and records each request
+// in the live database, so every vault leaf stays gated too.
 const reads = [
   "snippet list", "snippet get", "snippet search", "snippet expand",
   "group list",
@@ -59,6 +61,7 @@ const writes = [
   "pomodoro stop", "pomodoro skip", "pomodoro sessions",
   "support submit",
   "settings set", "settings unset",
+  "vault add", "vault run", "vault list", "vault log",
 ];
 const classified = new Set([...reads, ...writes]);
 
