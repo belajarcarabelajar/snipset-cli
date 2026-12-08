@@ -25,8 +25,9 @@ const skip = process.env.SNIPSET_DRIFT_BIN ? false : snipsetSkip;
 // goes through the doctor gate. pomodoro reads its data from the running app,
 // not the file, so it stays gated with the controls. backup only reads the
 // database it copies, so it copies the snapshot instead of the live file. vault
-// talks to the running app for the owner's PIN approval and records each request
-// in the live database, so every vault leaf stays gated too.
+// list and log only SELECT entry names and the audit trail (crates/snipset-cli
+// src/vault/read.rs), so they read the snapshot; vault add and run ask the
+// running app for the owner's PIN approval, so they stay gated.
 const reads = [
   "snippet list", "snippet get", "snippet search", "snippet expand",
   "group list",
@@ -43,6 +44,7 @@ const reads = [
   "settings list", "settings get", "settings export",
   "export",
   "backup",
+  "vault list", "vault log",
 ];
 const writes = [
   "doctor", "init", "import", "mcp",
@@ -61,7 +63,7 @@ const writes = [
   "pomodoro stop", "pomodoro skip", "pomodoro sessions",
   "support submit",
   "settings set", "settings unset",
-  "vault add", "vault run", "vault list", "vault log",
+  "vault add", "vault run",
 ];
 const classified = new Set([...reads, ...writes]);
 
