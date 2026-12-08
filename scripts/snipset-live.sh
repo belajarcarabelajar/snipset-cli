@@ -116,6 +116,8 @@ case "$cmd $sub" in
   "export "*) is_read=1 ;;
   # backup is a leaf that only reads the database it copies, so a user backup copies the snapshot.
   "backup "*) is_read=1 ;;
+  # vault list and log only read entry names and the audit trail, never a value; add and run go through the running app.
+  "vault list"|"vault log") is_read=1 ;;
 esac
 # Never forward a user-supplied --db: the wrapper owns the --db target
 # (snapshot for reads, live for gated writes) and a duplicate would let
