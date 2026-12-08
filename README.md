@@ -6,7 +6,7 @@ Install the `snipset` terminal companion on Linux x64 or Windows x64 from releas
 
 `snipset` works with Snipset data from a terminal. It uses the database of Snipset Desktop, or a standalone one that `snipset init` creates. `snipset mcp` runs a Model Context Protocol server over stdio, so an AI agent can call Snipset as a tool; the installers register it for six agents (see [MCP registration](#mcp-registration)).
 
-`snipset --help` in 0.3.0 lists these command groups. `--db PATH` (the database to use) and `--json` (machine-readable output) are global options, and `snipset <command> --help` shows the details of each.
+`snipset --help` in 0.3.6 lists these command groups. `--db PATH` (the database to use) and `--json` (machine-readable output) are global options, and `snipset <command> --help` shows the details of each.
 
 | Command | What it does |
 | --- | --- |
@@ -27,6 +27,7 @@ Install the `snipset` terminal companion on Linux x64 or Windows x64 from releas
 | `import` | Bulk-import snippets from a JSON or CSV file. |
 | `export` | Export snippets to JSON or CSV. |
 | `backup` | Copy the database to a file with SQLite's online backup, safe while the app writes. It is new in 0.3.0; v0.2.0 does not have it. |
+| `vault` | Store agent credentials in the Snipset Vault and run commands with them, after the owner approves with the Vault PIN in the running app. `vault add`, `vault list` and `vault log` are new in 0.3.4, `vault run` in 0.3.5; no subcommand prints a stored value. |
 | `mcp` | Run the Model Context Protocol server over stdio. |
 
 ### Quick examples
@@ -34,7 +35,7 @@ Install the `snipset` terminal companion on Linux x64 or Windows x64 from releas
 Install a pinned release with the downloaded installer (see [Linux x64](#linux-x64)), add it to PATH, and register the MCP server with Claude Code:
 
 ```sh
-bash install-snipset.sh --version v0.3.0 --add-path --with-mcp=claude
+bash install-snipset.sh --version v0.3.6 --add-path --with-mcp=claude
 ```
 
 Create a standalone database. A fresh `install.sh` run already creates one unless you pass `--no-init`; `install.ps1` and the package managers do not. `snipset init` refuses to replace an existing database unless you pass `--force`.
@@ -56,11 +57,11 @@ Status on 2026-11-01. CI (`.github/workflows/test.yml`) runs every check named b
 
 | Channel | Status |
 | --- | --- |
-| `install.sh` on Arch Linux x86_64 | verified: the sandboxed installer suites (`tests/install*.test.mjs`) plus an install of the real v0.3.0 assets in a temp HOME (`tests/install-real-assets.test.mjs`) |
+| `install.sh` on Arch Linux x86_64 | verified: the sandboxed installer suites (`tests/install*.test.mjs`) plus an install of the real v0.3.6 assets in a temp HOME (`tests/install-real-assets.test.mjs`) |
 | `install.sh` on Ubuntu | verified: CI on `ubuntu-latest` runs the installer suites plus `tests/install-real-assets.test.mjs` |
 | `install.sh` on Debian, Fedora, WSL | untested: no run covers them; glibc 2.34 and OpenSSL 3 are required |
 | `install.sh --from` (offline) | verified: the same runs as `install.sh` on Arch Linux and Ubuntu |
-| `install.ps1` on Windows x64 | verified: CI on `windows-latest` downloads and installs the published v0.3.0 zip under PowerShell 7 and Windows PowerShell 5.1, then runs `-Check`, `snipset --version`, and `-Uninstall`; the job first deletes the OpenSSL DLLs the runner image keeps in System32 and limits PATH to System32, Windows and the install dir, and the previous release, whose exe needs those DLLs, must fail there with STATUS_DLL_NOT_FOUND (see [Windows x64](#windows-x64)) |
+| `install.ps1` on Windows x64 | verified: CI on `windows-latest` downloads and installs the published v0.3.6 zip under PowerShell 7 and Windows PowerShell 5.1, then runs `-Check`, `snipset --version`, and `-Uninstall`; the job first deletes the OpenSSL DLLs the runner image keeps in System32 and limits PATH to System32, Windows and the install dir, and the previous release, whose exe needs those DLLs, must fail there with STATUS_DLL_NOT_FOUND (see [Windows x64](#windows-x64)) |
 | Scoop | verified: CI on `windows-latest` installs `bucket/snipset.json` and runs `snipset --version` with only System32, Windows and the Scoop shims on PATH |
 | winget | manifest only: not submitted; the manifests pass the vendored 1.12.0 schemas |
 | AUR | manifest only: not published; the package builds with makepkg on Arch from the real tarball, and its binary runs |
@@ -74,9 +75,9 @@ Status on 2026-11-01. CI (`.github/workflows/test.yml`) runs every check named b
 `install.sh` is verified on Arch Linux and Ubuntu and untested on Debian, Fedora, and WSL (see [Install matrix](#install-matrix)). Download the installer, read it, then install a pinned release.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/belajarcarabelajar/snipset-cli/v0.3.0/install.sh -o install-snipset.sh
+curl -fsSL https://raw.githubusercontent.com/belajarcarabelajar/snipset-cli/v0.3.6/install.sh -o install-snipset.sh
 less install-snipset.sh
-bash install-snipset.sh --version v0.3.0 --add-path
+bash install-snipset.sh --version v0.3.6 --add-path
 ```
 
 The copy on `main` works too. It gets installer fixes before the next tag:
@@ -92,8 +93,8 @@ The default destination is `~/.local/bin`. The installer checks the archive agai
 A fresh install also sets up a working station. It creates a standalone database (`snipset init`), installs the shell bundle (helpers, completion, TAB expansion, Enter trigger) with a marked block in `~/.bashrc`, and generates trigger shims next to the binary. Each step can run again without harm, and each one can be turned off:
 
 ```sh
-bash install-snipset.sh --version v0.3.0 --add-path --with-mcp=claude,opencode
-bash install-snipset.sh --version v0.3.0 --no-init --no-shell --no-shims
+bash install-snipset.sh --version v0.3.6 --add-path --with-mcp=claude,opencode
+bash install-snipset.sh --version v0.3.6 --no-init --no-shell --no-shims
 ```
 
 Releases without the shell bundle ship the binary only. The installer then skips shell integration and shims with a note and still exits 0; the database, PATH, and MCP steps still run.
@@ -157,7 +158,7 @@ bash install-snipset.sh --uninstall --add-path --with-mcp=claude,opencode
 `--from DIR` (verified) installs from a directory that holds `SHA256SUMS` and the Linux archive. Nothing is downloaded, and the checksum is still checked. Without `--version` the installer reads the version from the files in DIR. `gh release download` (verified) fills such a directory:
 
 ```sh
-gh release download v0.3.0 -R belajarcarabelajar/snipset-cli -D snipset-assets
+gh release download v0.3.6 -R belajarcarabelajar/snipset-cli -D snipset-assets
 bash install-snipset.sh --from snipset-assets --add-path
 ```
 
@@ -205,14 +206,14 @@ Older installers wrote `export PATH="<install-dir>:$PATH"` into `~/.profile`. Th
 `install.ps1` is verified on Windows x64 (see [Install matrix](#install-matrix)). Run PowerShell without administrator rights:
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/belajarcarabelajar/snipset-cli/v0.3.0/install.ps1).Content)) -Version v0.3.0 -AddPath
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/belajarcarabelajar/snipset-cli/v0.3.6/install.ps1).Content)) -Version v0.3.6 -AddPath
 ```
 
 The default destination is `$env:LOCALAPPDATA\Snipset\bin`. Download the script and read it first when your policy requires it. The script sets TLS 1.2 for GitHub downloads. It ships the binary only; shell integration is a Linux feature.
 
 | Parameter | Effect |
 | --- | --- |
-| `-Version` | Release to install, for example `v0.3.0`. Default: the latest release. |
+| `-Version` | Release to install, for example `v0.3.6`. Default: the latest release. |
 | `-InstallDir` | Directory for `snipset.exe`. Default: `$env:LOCALAPPDATA\Snipset\bin`. |
 | `-AddPath` | Add the install dir to the User `Path`. |
 | `-WithMcp` | Register MCP for `claude`, `codex`, `gemini`, `opencode`, `cursor`, `vscode`, or `all`. One comma string or several strings. |
@@ -227,7 +228,7 @@ The default destination is `$env:LOCALAPPDATA\Snipset\bin`. Download the script 
 .\install.ps1 -Check -AddPath -WithMcp claude,codex
 .\install.ps1 -Update
 .\install.ps1 -Uninstall -WithMcp claude,codex
-.\install.ps1 -Version v0.3.0 -From .\snipset-assets
+.\install.ps1 -Version v0.3.6 -From .\snipset-assets
 ```
 
 - Use only one of `-Check`, `-Update`, `-Uninstall`. `-DryRun -Uninstall` is refused; run `-Check` instead.
@@ -262,7 +263,7 @@ To test the manifests from a clone, enable local manifests once from an administ
 
 ```powershell
 winget settings --enable LocalManifestFiles
-winget install --manifest packaging/winget/manifests/b/BCBAcademy/SnipsetCLI/0.3.0
+winget install --manifest packaging/winget/manifests/b/BCBAcademy/SnipsetCLI/0.3.6
 ```
 
 AUR (Arch Linux, manifest only). The package is not published yet. After it is, install `snipset-cli` with your AUR helper. Until then, build it from `packaging/aur/snipset-cli`:
@@ -296,9 +297,9 @@ Maintainers: every manifest above is rendered from `packaging/VERSION` and `pack
 These are untested: no test runs these tools. They read the GitHub release directly and install the binary only.
 
 ```sh
-mise use -g github:belajarcarabelajar/snipset-cli@0.3.0
-eget belajarcarabelajar/snipset-cli --tag v0.3.0 --file snipset --to ~/.local/bin
-ubi -p belajarcarabelajar/snipset-cli -t v0.3.0 -e snipset -i ~/.local/bin
+mise use -g github:belajarcarabelajar/snipset-cli@0.3.6
+eget belajarcarabelajar/snipset-cli --tag v0.3.6 --file snipset --to ~/.local/bin
+ubi -p belajarcarabelajar/snipset-cli -t v0.3.6 -e snipset -i ~/.local/bin
 ```
 
 mise checks the asset with the digest GitHub publishes. eget checks a checksum automatically only from a `<asset>.sha256` file, which this release does not have. ubi documents no checksum check. Compare with `SHA256SUMS` by hand when you use eget or ubi.
@@ -381,9 +382,9 @@ when a refresh is due, the wrapper says so and exits 127.
 
 Download the archive for your platform and `SHA256SUMS` from the release page. Check the archive against its line in `SHA256SUMS`, then extract it only into a directory you own.
 
-The Linux asset `snipset-cli-v0.3.0-x86_64-unknown-linux-gnu.tar.gz` holds the `snipset` executable, `LICENSE`, `THIRD-PARTY-NOTICES.txt` (the license texts of the components built into the binary), and the `shell/` bundle (`snipset.sh`, `completion.bash`, `tab.sh`, `snipset-shims.sh`).
+The Linux asset `snipset-cli-v0.3.6-x86_64-unknown-linux-gnu.tar.gz` holds the `snipset` executable, `LICENSE`, `THIRD-PARTY-NOTICES.txt` (the license texts of the components built into the binary), and the `shell/` bundle (`snipset.sh`, `completion.bash`, `tab.sh`, `snipset-shims.sh`).
 
-The Windows asset `snipset-cli-v0.3.0-x86_64-pc-windows-msvc.zip` holds `snipset.exe`, `LICENSE`, and `THIRD-PARTY-NOTICES.txt`.
+The Windows asset `snipset-cli-v0.3.6-x86_64-pc-windows-msvc.zip` holds `snipset.exe`, `LICENSE`, and `THIRD-PARTY-NOTICES.txt`.
 
 The CLI works against a standalone database created by `snipset init`, or against an existing compatible database created by Snipset Desktop. It never migrates a schema it does not own. Clipboard, journal, pomodoro, note, and task operations that use the live bridge need the desktop app to be running. Database-only operations work while the app is closed.
 
