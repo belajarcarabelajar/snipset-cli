@@ -10,15 +10,15 @@ const RENDER = join(repo, "scripts", "packaging", "render.mjs");
 const SCHEMA_LITE = join(repo, "tests", "helpers", "schema-lite.mjs");
 const FIXTURES = join(repo, "tests", "fixtures", "packaging");
 
-const VERSION = "0.3.6";
-const LINUX_ASSET = "snipset-cli-v0.3.6-x86_64-unknown-linux-gnu.tar.gz";
-const WINDOWS_ASSET = "snipset-cli-v0.3.6-x86_64-pc-windows-msvc.zip";
-// The digests in the v0.3.6 release's SHA256SUMS, rechecked with sha256sum on both assets.
-const LINUX_SHA = "f8edf0b0f257033445517aedda76deb7c7b06272c7fe996ea42d9329efe27c87";
-const WINDOWS_SHA = "1b920f6217e0bfd112b41cb45cc4e6f8abb6a1d48706a088704fb36b4f35b168";
-const DOWNLOAD = "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.6/";
+const VERSION = "0.3.7";
+const LINUX_ASSET = "snipset-cli-v0.3.7-x86_64-unknown-linux-gnu.tar.gz";
+const WINDOWS_ASSET = "snipset-cli-v0.3.7-x86_64-pc-windows-msvc.zip";
+// The digests in the v0.3.7 release's SHA256SUMS, rechecked with sha256sum on both assets.
+const LINUX_SHA = "52425df39295dbf34c7e176704506ddb12f2718a0346aa15ce21971500d81d78";
+const WINDOWS_SHA = "136000b64a3673574cdf61c7e9a8f0ab0147d929330ac83531ad6aa330b1e90e";
+const DOWNLOAD = "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.7/";
 const OUT_PLAIN = "out/demo/demo.txt";
-const OUT_VERSIONED = "out/demo/0.3.6/demo-0.3.6.txt";
+const OUT_VERSIONED = "out/demo/0.3.7/demo-0.3.7.txt";
 
 const sri = (hex) => `sha256-${Buffer.from(hex, "hex").toString("base64")}`;
 
@@ -221,11 +221,11 @@ describe("render.mjs functions", () => {
     );
   });
 
-  test("the committed packaging files hold version 0.3.6 and the release's SHA256SUMS byte for byte", async () => {
+  test("the committed packaging files hold version 0.3.7 and the release's SHA256SUMS byte for byte", async () => {
     const { parseSums } = await import(RENDER);
-    expect(readFileSync(join(repo, "packaging", "VERSION"), "utf8")).toBe("0.3.6\n");
+    expect(readFileSync(join(repo, "packaging", "VERSION"), "utf8")).toBe("0.3.7\n");
     const text = readFileSync(join(repo, "packaging", "SHA256SUMS"), "utf8");
-    // The v0.3.6 release lists the zip first, and install-real-assets.test.mjs wants this copy byte-equal to it.
+    // The v0.3.7 release lists the zip first, and install-real-assets.test.mjs wants this copy byte-equal to it.
     expect(text).toBe(`${WINDOWS_SHA}  ${WINDOWS_ASSET}\n${LINUX_SHA}  ${LINUX_ASSET}\n`);
     expect(parseSums(text, VERSION)).toEqual({ linux: LINUX_SHA, windows: WINDOWS_SHA });
   });
