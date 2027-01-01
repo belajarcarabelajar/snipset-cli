@@ -1,8 +1,8 @@
 class Snipset < Formula
   desc "Terminal companion for the Snipset snippet manager"
   homepage "https://github.com/belajarcarabelajar/snipset-cli"
-  url "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.7/snipset-cli-v0.3.7-x86_64-unknown-linux-gnu.tar.gz"
-  sha256 "52425df39295dbf34c7e176704506ddb12f2718a0346aa15ce21971500d81d78"
+  url "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.8/snipset-cli-v0.3.8-x86_64-unknown-linux-gnu.tar.gz"
+  sha256 "084f5c57e3b1226d3c66368073aee5c0726093f2e699d38df53d7260837c206c"
   license :cannot_represent
 
   livecheck do
