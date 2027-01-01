@@ -1,5 +1,5 @@
 {
-    "version": "0.3.7",
+    "version": "0.3.8",
     "description": "Terminal companion for the Snipset snippet manager",
     "homepage": "https://github.com/belajarcarabelajar/snipset-cli",
     "license": {
@@ -8,8 +8,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.7/snipset-cli-v0.3.7-x86_64-pc-windows-msvc.zip",
-            "hash": "136000b64a3673574cdf61c7e9a8f0ab0147d929330ac83531ad6aa330b1e90e"
+            "url": "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.8/snipset-cli-v0.3.8-x86_64-pc-windows-msvc.zip",
+            "hash": "2e8da201243b9efe14ac25d4e4409a06b556ef1f5696fc00e1ee7162f07484dd"
         }
     },
     "bin": "snipset.exe",

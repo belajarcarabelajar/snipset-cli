@@ -11,10 +11,10 @@
       };
       snipset = pkgs.stdenv.mkDerivation {
         pname = "snipset-cli";
-        version = "0.3.7";
+        version = "0.3.8";
         src = pkgs.fetchurl {
-          url = "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.7/snipset-cli-v0.3.7-x86_64-unknown-linux-gnu.tar.gz";
-          hash = "sha256-UkJd85KV2/NMfhdnBFBt2xLycYoDRqoVziGXFQDYHXg=";
+          url = "https://github.com/belajarcarabelajar/snipset-cli/releases/download/v0.3.8/snipset-cli-v0.3.8-x86_64-unknown-linux-gnu.tar.gz";
+          hash = "sha256-CE9cV+OxIm08ZjaAc67lwHJgk/LmmdON9T1yYIN8IGw=";
         };
         # The tarball holds the binary at its root and one directory, shell/, which unpack would enter.
         sourceRoot = ".";
